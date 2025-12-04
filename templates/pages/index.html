@@ -1,0 +1,65 @@
+{% extends 'base.html' %} 
+{% load humanize %} {% block content %}
+<section class="bg-light text-center py-5">
+    <div class="container">
+        <h1 class="display-4">Find Your True Home</h1>
+        <p class="lead">Search properties in the best locations across the state.</p>
+
+        <div class="card p-4 shadow-sm mt-4">
+            <form action="{% url 'search' %}"> <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <input type="text" name="keywords" class="form-control" placeholder="Keywords (Pool, Garage...)">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <input type="text" name="city" class="form-control" placeholder="City">
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <select name="price" class="form-select">
+                            <option selected="true" disabled="disabled">Max Price (Any)</option>
+                            <option value="1000000">₹10 Lakhs</option>
+                            <option value="2000000">₹20 Lakhs</option>
+                            <option value="5000000">₹50 Lakhs</option>
+                            <option value="10000000">₹1 Crore</option>
+                            <option value="20000000">₹2 Crores</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-3">Search Properties</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h3 class="text-center mb-4">Latest Listings</h3>
+        <div class="row">
+            
+            {% if listings %}
+                {% for listing in listings %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <img src="{{ listing.photo_main.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body">
+                            <h5 class="card-title">{{ listing.title }}</h5>
+                            <p class="card-text text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ listing.city }}, {{ listing.state }}
+                            </p>
+                            <h6 class="text-primary">₹{{ listing.price | intcomma }}</h6>
+                            
+                            <a href="{% url 'listing' listing.id %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-12">
+                    <p class="text-center">No listings available right now.</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+{% endblock %}

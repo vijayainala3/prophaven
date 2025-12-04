@@ -1,0 +1,169 @@
+{% extends 'base.html' %} 
+{% block content %}
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 mx-auto">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h4><i class="fas fa-edit"></i> Edit Property: {{ listing.title }}</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{% url 'edit_listing' listing.id %}" method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <h5 class="text-primary mb-3">Basic Info</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label>Property Title</label>
+                                    <input type="text" name="title" value="{{ listing.title }}" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label>Price (₹)</label>
+                                    <input type="number" name="price" value="{{ listing.price }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Realtor (Owner)</label>
+                                    <select name="realtor" class="form-select">
+                                        {% for realtor in realtors %}
+                                            <option value="{{ realtor.id }}" {% if realtor.id == listing.realtor.id %}selected{% endif %}>
+                                                {{ realtor.name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary mb-3 mt-4">Location</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-12 mb-2">
+                                    <label>Address</label>
+                                    <input type="text" name="address" value="{{ listing.address }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>City</label>
+                                    <input type="text" name="city" value="{{ listing.city }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>State</label>
+                                    <input type="text" name="state" value="{{ listing.state }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>Zipcode</label>
+                                    <input type="text" name="zipcode" value="{{ listing.zipcode }}" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label>Latitude</label>
+                                    <input type="text" name="lat" value="{{ listing.lat }}" class="form-control" placeholder="16.5062">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Longitude</label>
+                                    <input type="text" name="lon" value="{{ listing.lon }}" class="form-control" placeholder="80.6480">
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary mb-3 mt-4">Details</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label>Bedrooms</label>
+                                    <input type="number" name="bedrooms" value="{{ listing.bedrooms }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Bathrooms</label>
+                                    <input type="number" step="0.1" name="bathrooms" value="{{ listing.bathrooms }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Garage</label>
+                                    <input type="number" name="garage" value="{{ listing.garage }}" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Sqft</label>
+                                    <input type="number" name="sqft" value="{{ listing.sqft }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label>Lot Size (Acres)</label>
+                                    <input type="number" step="0.1" name="lot_size" value="{{ listing.lot_size }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="form-check mt-4">
+                                        <input class="form-check-input" type="checkbox" name="is_published" {% if listing.is_published %}checked{% endif %}>
+                                        <label class="form-check-label fw-bold">Is Published?</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label>Description</label>
+                                    <textarea name="description" class="form-control" rows="5">{{ listing.description }}</textarea>
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary mb-3 mt-4">Update Images</h5>
+                            <div class="alert alert-info py-2"><small>Only upload if you want to change the current photo.</small></div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-2">
+                                    <label>Main Photo</label>
+                                    {% if listing.photo_main %}<p class="small text-success mb-0">Current: <a href="{{ listing.photo_main.url }}" target="_blank">View</a></p>{% endif %}
+                                    <input type="file" name="photo_main" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 2</label>
+                                    {% if listing.photo_1 %}<p class="small text-success mb-0">Current: <a href="{{ listing.photo_1.url }}" target="_blank">View</a></p>{% endif %}
+                                    <input type="file" name="photo_1" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 3</label>
+                                    {% if listing.photo_2 %}<p class="small text-success mb-0">Current: <a href="{{ listing.photo_2.url }}" target="_blank">View</a></p>{% endif %}
+                                    <input type="file" name="photo_2" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 4</label>
+                                    {% if listing.photo_3 %}<p class="small text-success mb-0">Current: <a href="{{ listing.photo_3.url }}" target="_blank">View</a></p>{% endif %}
+                                    <input type="file" name="photo_3" class="form-control">
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary mb-3 mt-4">Update Videos</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-12 mb-2">
+                                    <label>Main Video Tour</label>
+                                    {% if listing.video %}
+                                        <p class="small text-success mb-0">Current: <a href="{{ listing.video.url }}" target="_blank">Watch Video</a></p>
+                                    {% endif %}
+                                    <input type="file" name="video" class="form-control" accept="video/*">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Video 2</label>
+                                    {% if listing.video_2 %}<p class="small text-success mb-0">Current: <a href="{{ listing.video_2.url }}" target="_blank">Watch</a></p>{% endif %}
+                                    <input type="file" name="video_2" class="form-control" accept="video/*">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Video 3</label>
+                                    {% if listing.video_3 %}<p class="small text-success mb-0">Current: <a href="{{ listing.video_3.url }}" target="_blank">Watch</a></p>{% endif %}
+                                    <input type="file" name="video_3" class="form-control" accept="video/*">
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-5">
+                                <button type="submit" class="btn btn-warning btn-lg">Save Changes</button>
+                                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

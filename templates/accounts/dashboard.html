@@ -1,0 +1,94 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<section id="dashboard" class="py-4 bg-light" style="min-height: 80vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                
+                {% if user.is_staff or user.username == 'realestate' %}
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-crown text-warning"></i> Owner Dashboard</h2>
+        <span class="badge bg-danger">Admin Mode</span>
+    </div>
+    <a href="{% url 'create_listing' %}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Add New Property
+    </a>
+</div>
+                {% else %}
+                    <h2 class="mb-4">User Dashboard</h2>
+                {% endif %}
+                
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4>
+                            <i class="fas fa-envelope-open-text"></i> 
+                            {% if user.is_staff or user.username == 'realestate' %}
+                                All Customer Inquiries ({{ contacts|length }})
+                            {% else %}
+                                Your Inquiries
+                            {% endif %}
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Welcome, <strong>{{ user.first_name }}</strong>!</p>
+                        
+                        {% if contacts %}
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-striped">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th scope="col">Property</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Email</th>
+                                            <th scope="col">Phone</th>
+                                            <th scope="col" width="30%">Message</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col" class="text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for contact in contacts %}
+                                        <tr>
+                                            <td class="fw-bold text-primary">{{ contact.listing }}</td>
+                                            
+                                            <td>{{ contact.name }}</td>
+                                            
+                                            <td><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></td>
+                                            
+                                            <td>{{ contact.phone }}</td>
+                                            
+                                            <td>
+                                                <i class="fas fa-comment-alt text-muted"></i> 
+                                                {{ contact.message }}
+                                            </td>
+
+                                            <td>{{ contact.contact_date | date:"M d, Y" }}</td>
+                                            
+                                            <td class="text-center">
+                                                <a class="btn btn-sm btn-outline-primary" href="{% url 'listing' contact.listing_id %}">
+                                                    View House
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info text-center">
+                                <h4>No inquiries found.</h4>
+                                {% if not user.is_staff %}
+                                    <a href="{% url 'listings' %}" class="btn btn-primary mt-2">Browse Properties</a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

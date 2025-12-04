@@ -1,0 +1,85 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block content %}
+<section class="py-5 text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light">We Are PropHaven</h1>
+        <p class="lead text-muted">We bridge the gap between your dream and your reality. With over 10 years of experience in the real estate market, we provide trust, transparency, and the best listings in the state.</p>
+        
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-headset"></i> Contact Developer Support</h5>
+                <p class="mb-1"><i class="fas fa-envelope"></i> vijayainala3@gmail.com</p>
+                <p class="mb-1"><i class="fas fa-phone"></i> 8125423241</p>
+                <span class="badge bg-primary">Role: Developer</span>
+            </div>
+        </div>
+
+      </div>
+    </div>
+</section>
+
+<div class="container py-4">
+    <div class="row align-items-md-stretch">
+      
+      <div class="col-md-6">
+        <div class="h-100 p-5 text-white bg-dark rounded-3">
+          <h2>For Sellers</h2>
+          <p>Listing with PropHaven ensures your property is seen by thousands of qualified buyers. Fill out our seller request form to get started.</p>
+          <a href="{% url 'seller_request' %}" class="btn btn-outline-light">List With Us</a>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="h-100 p-5 bg-light border rounded-3">
+          <h2>For Buyers</h2>
+          <p>We don't just sell houses; we find homes. Browse our extensive catalog of properties to find the perfect match for your budget.</p>
+          <a href="{% url 'listings' %}" class="btn btn-outline-secondary">Start Searching</a>
+        </div>
+      </div>
+
+    </div>
+</div>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Meet Our MVP Agents</h2>
+        
+        {% if mvp_realtors %}
+        <div class="row text-center">
+            
+            {% for realtor in mvp_realtors %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0">
+                    
+                    <div style="height: 300px; overflow: hidden;">
+                        <img src="{{ realtor.photo.url }}" class="card-img-top" alt="{{ realtor.name }}" style="object-fit: cover; height: 100%; width: 100%;">
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ realtor.name }}</h5>
+                        <span class="badge bg-warning text-dark mb-2"><i class="fas fa-star"></i> MVP Agent</span>
+                        
+                        <p class="card-text text-muted small">
+                            Hire Date: {{ realtor.hire_date | date:"M Y" }}
+                        </p>
+                        
+                        <p class="card-text"><small class="text-muted"><i class="fas fa-phone"></i> {{ realtor.phone }}</small></p>
+                        <p class="card-text"><small class="text-muted"><i class="fas fa-envelope"></i> {{ realtor.email }}</small></p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+        {% else %}
+            <div class="alert alert-info text-center">
+                No MVP Agents selected yet. Check back soon!
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

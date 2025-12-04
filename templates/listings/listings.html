@@ -1,0 +1,42 @@
+{% extends 'base.html' %} 
+{% load humanize %} 
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Properties</h2>
+        
+        <div class="row">
+            {% if listings %}
+                {% for listing in listings %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <img src="{{ listing.photo_main.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 220px; object-fit: cover;">
+                        <div class="card-body">
+                            <div class="badge bg-success mb-2">₹{{ listing.price | intcomma }}</div>
+                            <h5 class="card-title">{{ listing.title }}</h5>
+                            <p class="card-text text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ listing.city }}, {{ listing.state }}
+                            </p>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <small><i class="fas fa-ruler-combined"></i> {{ listing.sqft }} Sqft</small>
+                                <small><i class="fas fa-car"></i> {{ listing.garage }} Garage</small>
+                                <small><i class="fas fa-bed"></i> {{ listing.bedrooms }} BD</small>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{% url 'listing' listing.id %}" class="btn btn-primary btn-sm w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-12">
+                    <p>No Listings Available right now.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

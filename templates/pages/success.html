@@ -1,0 +1,21 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<div class="container text-center py-5" style="min-height: 70vh; display: flex; flex-direction: column; justify-content: center;">
+    <div class="card shadow-lg p-5 border-0 mx-auto" style="max-width: 600px;">
+        <div class="mb-4">
+            <i class="fas fa-check-circle text-success" style="font-size: 80px;"></i>
+        </div>
+        <h1 class="text-success mb-3">Request Received!</h1>
+        <p class="lead text-muted">
+            Thank you for submitting your property details. 
+            We have sent an email to our team for approval.
+        </p>
+        <hr>
+        <p>
+            Please check your inbox later. Once approved, you will receive a payment link to publish your listing.
+        </p>
+        <a href="{% url 'index' %}" class="btn btn-primary btn-lg mt-3">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

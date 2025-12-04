@@ -1,0 +1,93 @@
+{% extends 'base.html' %} 
+{% block content %}
+<section class="bg-light py-5" style="min-height: 75vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h3><i class="fas fa-sign-in-alt"></i> PropHaven Portal</h3>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        
+                        <ul class="nav nav-pills nav-fill mb-4" id="loginTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active fw-bold" id="customer-tab" data-bs-toggle="tab" data-bs-target="#customer" type="button" role="tab">
+                                    <i class="fas fa-user"></i> Customer Login
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link fw-bold" id="owner-tab" data-bs-toggle="tab" data-bs-target="#owner" type="button" role="tab">
+                                    <i class="fas fa-user-tie"></i> Owner / Staff
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="loginTabContent">
+                            
+                            <div class="tab-pane fade show active" id="customer" role="tabpanel">
+                                <div class="alert alert-light border text-center text-muted mb-3">
+                                    <small>Welcome back! Log in to view your saved properties and inquiries.</small>
+                                </div>
+                                
+                                <form action="{% url 'login' %}" method="POST">
+                                    {% csrf_token %}
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="username" class="form-control" id="custUser" placeholder="Username" required>
+                                        <label for="custUser">Username</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="password" name="password" class="form-control" id="custPass" placeholder="Password" required>
+                                        <label for="custPass">Password</label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 btn-lg">Login as Customer</button>
+                                </form>
+                                <div class="text-center mt-3">
+                                    <small>Don't have an account? <a href="{% url 'register' %}">Register Here</a></small>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="owner" role="tabpanel">
+                                <div class="alert alert-warning text-center mb-3">
+                                    <i class="fas fa-shield-alt"></i> <strong>Security Notice:</strong><br>
+                                    <small>A 2-Factor Authentication (OTP) code will be sent to your registered email upon login.</small>
+                                </div>
+
+                                <form action="{% url 'login' %}" method="POST">
+                                    {% csrf_token %}
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="username" class="form-control" id="ownerUser" placeholder="Username" required>
+                                        <label for="ownerUser">Staff Username</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="password" name="password" class="form-control" id="ownerPass" placeholder="Password" required>
+                                        <label for="ownerPass">Password</label>
+                                    </div>
+                                    <button type="submit" class="btn btn-dark w-100 btn-lg">
+                                        <i class="fas fa-lock"></i> Secure Owner Login
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    var triggerTabList = [].slice.call(document.querySelectorAll('#loginTab button'))
+    triggerTabList.forEach(function (triggerEl) {
+      var tabTrigger = new bootstrap.Tab(triggerEl)
+      triggerEl.addEventListener('click', function (event) {
+        event.preventDefault()
+        tabTrigger.show()
+      })
+    })
+</script>
+{% endblock %}

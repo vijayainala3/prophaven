@@ -1,0 +1,135 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h3><i class="fas fa-home"></i> List Your Property</h3>
+                        <p class="mb-0">Please fill out all details.</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{% url 'seller_request' %}" method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <h5 class="text-primary border-bottom pb-2">1. Contact Details</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label>Your Name</label>
+                                    <input type="text" name="seller_name" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Your Phone Number</label>
+                                    <input type="text" name="seller_contact" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label>Your Email Address</label>
+                                <input type="email" name="seller_email" class="form-control" placeholder="We will send the approval link here" required>
+                            </div>
+
+                            <h5 class="text-primary border-bottom pb-2 mt-4">2. Listing Info (Locked)</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label>Display Phone</label>
+                                    <input type="text" name="display_phone" class="form-control bg-light" value="8125423241" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Display Email</label>
+                                    <input type="text" name="display_email" class="form-control bg-light" value="vijayainala3@gmail.com" readonly>
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary border-bottom pb-2 mt-4">3. Property Details</h5>
+                            <div class="mb-3">
+                                <label>Address</label>
+                                <input type="text" name="address" class="form-control" required>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label>Price (₹)</label>
+                                    <input type="number" name="price" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>Bedrooms</label>
+                                    <input type="number" name="bedrooms" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>Bathrooms</label>
+                                    <input type="number" name="bathrooms" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label>Garage</label>
+                                    <input type="number" name="garage" class="form-control" value="0">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>Sqft</label>
+                                    <input type="number" name="sqft" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>Lot Size (Acres)</label>
+                                    <input type="number" step="0.1" name="lot_size" class="form-control" value="0.0">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label>Description</label>
+                                <textarea name="description" class="form-control" rows="3" required></textarea>
+                            </div>
+
+                            <h5 class="text-primary border-bottom pb-2 mt-4">4. Upload Images (4 Max)</h5>
+                            <div class="alert alert-info py-2">
+                                <small><i class="fas fa-info-circle"></i> Please upload clear photos of the property.</small>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-2">
+                                    <label class="fw-bold">Main Photo *</label>
+                                    <input type="file" name="photo_main" class="form-control" accept="image/*" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 2 (Optional)</label>
+                                    <input type="file" name="photo_1" class="form-control" accept="image/*">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 3 (Optional)</label>
+                                    <input type="file" name="photo_2" class="form-control" accept="image/*">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label>Photo 4 (Optional)</label>
+                                    <input type="file" name="photo_3" class="form-control" accept="image/*">
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary border-bottom pb-2 mt-4">5. Upload Videos (3 Max)</h5>
+                            <div class="alert alert-light border">
+                                <small><i class="fas fa-video"></i> Upload MP4/MOV tour videos (Max 3).</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold">Main Video Tour</label>
+                                <input type="file" name="video" class="form-control" accept="video/*">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Video 2 (Optional)</label>
+                                    <input type="file" name="video_2" class="form-control" accept="video/*">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>Video 3 (Optional)</label>
+                                    <input type="file" name="video_3" class="form-control" accept="video/*">
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-success btn-lg">Submit Property</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
